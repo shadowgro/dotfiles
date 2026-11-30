@@ -47,6 +47,7 @@ in
       nixf  = "cd ~/.dotfiles && { rom build .#nixosConfigurations.nixos-btw.config.system.build.toplevel && dix diff /run/current-system ./result && noctalia msg notification-show 'Rebuild finished' && sudo nixos-rebuild switch --flake . ; } || noctalia msg notification-show 'Rebuild failed' ";
       nixfb = "cd ~/.dotfiles && { rom build .#nixosConfigurations.nixos-btw.config.system.build.toplevel && dix diff /run/current-system ./result && noctalia msg notification-show 'Rebuild finished' && sudo nixos-rebuild boot --flake . ; } || noctalia msg notification-show 'Rebuild failed' ";
       nixfs = "cd ~/.dotfiles && sudo nixos-rebuild switch --flake . && dix last && noctalia msg notification-show 'Rebuild finished' ";
+      nixfbs = "cd ~/.dotfiles && sudo nixos-rebuild boot --flake . && noctalia msg notification-show 'Rebuild finished' ";
       nixfu = "cd ~/.dotfiles && cp flake.lock flacke.lock.backup && nix flake update && noctalia msg notification-show 'Update finished' ";
       nixlg = "sudo nix-env -p /nix/var/nix/profiles/system --list-generations";
       nixdg = "sudo nix-env -p /nix/var/nix/profiles/system --delete-generations";

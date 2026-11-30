@@ -56,6 +56,19 @@ hl.monitor({
     scale    = "1",
 })
 
+hl.bind("switch:on:Lid Switch", function()
+    -- аналог Docked = ignore: если подключён внешний монитор, ничего не делаем
+    if #hl.get_monitors() > 1 then return end
+
+    hl.exec_cmd([[
+        noctalia msg session lock
+        if ! grep -qs 1 /sys/class/power_supply/A*/online; then
+            sleep 1
+            systemctl suspend
+        fi
+    ]])
+end, { locked = true })
+
 -------------------
 ---- AUTOSTART ----
 -------------------

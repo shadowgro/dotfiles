@@ -10,7 +10,7 @@
     winetricks
 
     keepassxc
-    # libreoffice-qt
+    libreoffice-qt
     qbittorrent
     mpv
     inkscape
@@ -34,7 +34,6 @@
     stable.yandex-disk
     # hashdeep
     rom
-    # inputs.rom.packages.${stdenv.hostPlatform.system}.default
 
     (pkgs.writeShellApplication {
       name = "ns";

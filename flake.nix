@@ -5,34 +5,19 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     import-tree.url = "github:denful/import-tree";
-    # mangowm = {
-    #   url = "github:mangowm/mango";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake/2656d974602749ca5594b133e3022a241ab5d4e0";
+      url = "github:0xc000022070/zen-browser-flake";
+      # url = "github:0xc000022070/zen-browser-flake/2656d974602749ca5594b133e3022a241ab5d4e0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     musnix = {
       url = "github:musnix/musnix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # rom = {
-    #   url = "github:manic-systems/rom";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-    # nix-index-database = {
-    #   url = "github:nix-community/nix-index-database";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     # hyprfm = {
     #   url = "github:soyeb-jim285/hyprfm";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -58,6 +43,10 @@
     #   # url = "github:giang17/wine/d2d1-dcomp-11.0";
     #   flake = false;
     # };
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, nixpkgs-stable, home-manager, ... }@inputs: {
@@ -73,7 +62,6 @@
       };
       modules = [
         ./configuration.nix
-        # nix-index-database.nixosModules.default
         home-manager.nixosModules.home-manager {
           home-manager = {
             useGlobalPkgs = true;

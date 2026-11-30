@@ -25,10 +25,11 @@ final_space = true
     style = 'plain'
     background = 'transparent'
     foreground = 'blue'
-    template = '{{ replace "/" "<cyan>/</>" .Path }}'
+    template = '{{ .Path }}'
 
     [blocks.segments.properties]
       style = 'full'
+      folder_separator_template = '<cyan>/</>'
 
   [[blocks.segments]]
     type = 'git'

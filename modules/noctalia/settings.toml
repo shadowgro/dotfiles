@@ -112,6 +112,9 @@ reserve_space = false
 shadow = false
 show_dots = true
 
+[hooks]
+power_profile_changed = "idle-behaviors"
+
 [idle]
 behavior_order = [ "idle-behavior", "lock", "suspend" ]
 pre_action_fade_seconds = 0
@@ -135,6 +138,7 @@ pre_action_fade_seconds = 0
 
 [lockscreen]
 fingerprint = false
+transition = [ "crt", "diamond", "disc", "fade", "golden", "melt", "vortex", "wipe", "zoom" ]
 transition_duration = 800
 
 [lockscreen_widgets]
@@ -206,6 +210,7 @@ position = "bottom_right"
 
 [plugin_settings."dmopp/nixos-updates"]
 check_flatpak = false
+check_interval_hours = 168
 cleanup_button = false
 flake_dir = "/home/kirill/.dotfiles"
 
@@ -273,7 +278,7 @@ wallpaper_scheme = "m3-content"
 
 [wallpaper]
 directory = "/home/kirill/Downloads/wallpapers"
-transition = [ "diamond", "disc", "fade", "golden", "honeycomb", "melt", "stripes", "vortex", "wipe", "zoom" ]
+transition = [ "crt", "diamond", "disc", "fade", "golden", "melt", "stripes", "vortex", "wipe", "zoom" ]
 transition_on_startup = true
 
     [wallpaper.default]

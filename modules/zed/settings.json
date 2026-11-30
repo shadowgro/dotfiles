@@ -26,7 +26,7 @@
   "colorize_brackets": true,
   "gutter": {
     "git_gutter_width": "default",
-    "folds": true,
+    "folds": false,
     "min_line_number_digits": 0,
     "bookmarks": false,
     "breakpoints": false,

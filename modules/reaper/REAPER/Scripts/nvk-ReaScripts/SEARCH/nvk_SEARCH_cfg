@@ -61,6 +61,10 @@ return {
 				type = "vst"
 			},
 			{
+				id = "VST3:RX 10 Mouth De-click (iZotope)",
+				type = "vst3"
+			},
+			{
 				id = "VST:ReaPitch (Cockos)",
 				type = "vst"
 			},

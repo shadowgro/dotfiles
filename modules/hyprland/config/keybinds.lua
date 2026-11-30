@@ -55,6 +55,7 @@ end
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + Z",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + X", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("hypr-unscratch"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -90,11 +91,30 @@ local switch_cmd = "hyprctl switchxkblayout all next"
 local down  = { shift = {}, alt = {} }
 local armed = false
 
+local MOD_OF = { shift = "SHIFT", alt = "ALT" }
+local OTHER  = { shift = "alt",   alt = "shift" }
+
+local function has(mask, name)
+    for _, m in ipairs(mask) do
+        if m == name then return true end
+    end
+    return false
+end
+
 local function both_down()
     return next(down.shift) ~= nil and next(down.alt) ~= nil
 end
 
-local function on_press(group, key)
+local function on_press(group, key, mask)
+    -- Self-heal: the bind's mask is the real modifier state at this moment.
+    -- If the other group's modifier isn't in it, our record of it is stale
+    -- (e.g. Alt release was swallowed by a drag-and-drop grab in Reaper).
+    local other = OTHER[group]
+    if not has(mask, MOD_OF[other]) then
+        down[other] = {}
+        armed = false
+    end
+
     down[group][key] = true
     if both_down() then armed = true end
 end
@@ -119,7 +139,6 @@ local keys = {
 }
 local mod_names = { "SHIFT", "ALT", "CTRL", "SUPER" }
 
-
 local function mod_masks()
     local masks = {}
     for bits = 0, (1 << #mod_names) - 1 do
@@ -141,7 +160,7 @@ for _, mask in ipairs(mod_masks()) do
     for _, k in ipairs(keys) do
         local s = spec(mask, k.key)
 
-        hl.bind(s, function() on_press(k.group, k.key) end,
+        hl.bind(s, function() on_press(k.group, k.key, mask) end,
             { transparent = true, non_consuming = true })
 
         hl.bind(s, function() on_release(k.group, k.key) end,
@@ -150,7 +169,17 @@ for _, mask in ipairs(mod_masks()) do
     end
 end
 
-local cancel_keys = { "E", "R", "T", "S", "D", "F", "G" }
+-- Any other key or mouse button pressed during Shift+Alt means it was a
+-- shortcut / drag, not a layout switch.
+local cancel_keys = {}
+for c = string.byte("A"), string.byte("Z") do cancel_keys[#cancel_keys + 1] = string.char(c) end
+for d = 0, 9 do cancel_keys[#cancel_keys + 1] = tostring(d) end
+for f = 1, 12 do cancel_keys[#cancel_keys + 1] = "F" .. f end
+for _, k in ipairs({ "Space", "Return", "Tab", "Escape", "BackSpace", "Delete",
+                     "Left", "Right", "Up", "Down",
+                     "mouse:272", "mouse:273", "mouse:274" }) do
+    cancel_keys[#cancel_keys + 1] = k
+end
 
 for _, key in ipairs(cancel_keys) do
     hl.bind("SHIFT + ALT + " .. key, function()

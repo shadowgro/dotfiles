@@ -25,23 +25,15 @@
       ".local/share/applications/REAPER(WINE).desktop".text = ''
           [Desktop Entry]
           Name=REAPER (WINE)
-          Exec=env WINEPREFIX=/home/kirill/.wine nvidia-offload wine "/home/kirill/.wine/drive_c/Program Files/REAPER (x64)/reaper.exe"
+          Exec=env WINEPREFIX=/home/kirill/.wine reaper-wine
           Type=Application
+          MimeType=application/x-reaper-project
           StartupNotify=true
           Path=/home/kirill/.wine/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs/REAPER (x64)
           Icon=cockos-reaper
           StartupWMClass=reaper.exe
         '';
     };
-
-    # home.activation = {
-    #   linkReaperPlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    #     TARGET_DIR="/home/kirill/.dotfiles/modules/reaper/REAPER/UserPlugins"
-    #     mkdir -p "$TARGET_DIR"
-    #     ln -sf "${pkgs.reaper-reapack-extension}/UserPlugins/reaper_reapack-x86_64.so" "$TARGET_DIR/"
-    #     ln -sf "${pkgs.reaper-sws-extension}/UserPlugins/reaper_sws-x86_64.so" "$TARGET_DIR/"
-    #   '';
-    # };
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -52,6 +44,15 @@
     yabridgectl
 
     (callPackage ./_reaper_wrapped/_reaper_wrapped.nix { })
+
+    (pkgs.writeShellScriptBin "reaper-wine" ''
+      if [ -z "$1" ]
+        then
+          nvidia-offload wine "/home/kirill/.wine/drive_c/Program Files/REAPER (x64)/reaper.exe"
+        else
+          nvidia-offload wine "/home/kirill/.wine/drive_c/Program Files/REAPER (x64)/reaper.exe" "$(winepath -w "$1")"
+      fi
+    '')
 
     # (pkgs.symlinkJoin {
     #   name = "reaper-nvidia-gtk";
