@@ -123,18 +123,18 @@ pre_action_fade_seconds = 0
     action = "screen_off"
     enabled = true
     locked_timeout = 30.0
-    timeout = 300.0
+    timeout = 150.0
 
     [idle.behavior.lock]
     action = "lock"
     enabled = false
-    timeout = 360.0
+    timeout = 180.0
 
     [idle.behavior.suspend]
     action = "suspend"
     enabled = true
     lock_before_suspend = false
-    timeout = 600.0
+    timeout = 300.0
 
 [lockscreen]
 fingerprint = false
@@ -273,7 +273,7 @@ sync_color_scheme = false
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kitty", "mango", "qt" ]
+    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kitty", "luciole", "mango", "qt" ]
     community_ids = [ "telegram", "superfile", "yazi" ]
 
 [wallpaper]

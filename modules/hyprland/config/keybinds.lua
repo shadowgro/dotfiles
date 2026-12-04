@@ -4,7 +4,7 @@
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "pcmanfm-qt"
+local fileManager = "luciole"
 local menu        = "noctalia msg panel-toggle launcher"
 local browser     = "zen-beta"
 local editor      = "zeditor"

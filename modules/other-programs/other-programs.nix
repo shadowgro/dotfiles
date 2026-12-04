@@ -19,6 +19,7 @@
     hyprpicker
 
     #CLI
+    fresh-editor
     yazi
     superfile
     fzf
@@ -26,7 +27,6 @@
     btop
     bat
     git
-    github-cli
     dix
     ntfs3g # flash-drive care
     timr-tui
