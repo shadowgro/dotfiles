@@ -74,6 +74,21 @@ hl.window_rule({
     },
     float = false,
     scrolling_width = 1.0,
+    no_blur = true,
+})
+
+hl.window_rule({
+    name = "reaper-wine-tooltips",
+    match = {
+        class = "^(reaper\\.exe)$",
+        title = "^$",
+        xwayland = true,
+    },
+    float = true,
+    no_focus = true,
+    no_initial_focus = true,
+    no_follow_mouse = true,
+    no_anim = true,
 })
 
 hl.window_rule({

@@ -3,7 +3,7 @@
 {
   environment.systemPackages = [
     pkgs.joplin-desktop
-    pkgs.joplin-cli
+    # pkgs.joplin-cli
   ];
 
   nixpkgs.overlays = [

@@ -17,11 +17,13 @@
     tor-browser
     telegram-desktop
     hyprpicker
+    file-roller
 
     #CLI
     fresh-editor
+    rar
+    unrar
     yazi
-    superfile
     fzf
     eza
     btop
@@ -34,11 +36,6 @@
     stable.yandex-disk
     # hashdeep
     rom
-
-    (pkgs.writeShellApplication {
-      name = "ns";
-      runtimeInputs = with pkgs; [ fzf nix-search-tv ];
-      text = builtins.readFile "${pkgs.nix-search-tv.src}/nixpkgs.sh";
-    })
+    zapret2
   ];
 }

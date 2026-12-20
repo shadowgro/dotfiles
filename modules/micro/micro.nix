@@ -22,7 +22,7 @@
         {
         "Ctrl-d": "lua:comment.comment",
         "\u001b[122;6u": "Redo",
-        "\u001b[122;6u": "Redo",
+        "\u001b[90;6u": "Redo",
         "CtrlH": "DeleteWordLeft",
         "\u001b[1;7A": "SpawnMultiCursorUp",
         "\u001b[1;7B": "SpawnMultiCursorDown"

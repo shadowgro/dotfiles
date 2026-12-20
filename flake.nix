@@ -47,6 +47,7 @@
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
   outputs = { self, nixpkgs, nixpkgs-stable, home-manager, ... }@inputs: {

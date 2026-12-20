@@ -11,14 +11,6 @@
           mkdir -p $out
           cp -r . $out/
 
-          ln -s \
-            $out/apps/scalable/hdspmixer.svg \
-            $out/apps/scalable/com.saivert.pwvucontrol.svg
-
-          ln -s \
-            $out/apps/scalable/joplin.svg \
-            $out/apps/scalable/appimagekit-joplin.svg
-
           rm -r \
             $out/places/scalable
 
@@ -32,6 +24,26 @@
           mv \
             $out/mimetypes/scalable-outlined \
             $out/mimetypes/scalable
+
+          ln -s \
+            $out/apps/scalable/hdspmixer.svg \
+            $out/apps/scalable/com.saivert.pwvucontrol.svg
+
+          ln -s \
+            $out/apps/scalable/joplin.svg \
+            $out/apps/scalable/appimagekit-joplin.svg
+
+          ln -s \
+            $out/apps/scalable/cockos-reaper.svg \
+            $out/mimetypes/scalable/cockos-reaper-document.svg
+
+          ln -s \
+            $out/mimetypes/scalable/text-x-bak.svg \
+            $out/mimetypes/scalable/cockos-reaper-backup.svg
+
+          ln -s \
+            $out/mimetypes/scalable/audio-x-mpegurl.svg \
+            $out/mimetypes/scalable/cockos-reaper-peak.svg
         '';
       };
     })
@@ -39,8 +51,8 @@
 
   environment.systemPackages = with pkgs; [
     yamis
-    papirus-icon-theme
-    kdePackages.breeze-icons
+    # papirus-icon-theme
+    # kdePackages.breeze-icons
   ];
 
   home-manager.users.kirill.home.file.
