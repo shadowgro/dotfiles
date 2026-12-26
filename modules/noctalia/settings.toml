@@ -312,16 +312,16 @@ transition = [ "fade", "melt", "wipe", "zoom" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/kirill/Downloads/wallpapers/wallhaven-2ypz9x_1920x1080.png"
+    path = "/home/kirill/Downloads/wallpapers/wallhaven-w5x65p_1920x1080.png"
 
     [wallpaper.last]
-    path = "/home/kirill/Downloads/wallpapers/wallhaven-2ypz9x_1920x1080.png"
+    path = "/home/kirill/Downloads/wallpapers/wallhaven-w5x65p_1920x1080.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/kirill/Downloads/wallpapers/wallhaven-2ypz9x_1920x1080.png"
+    path = "/home/kirill/Downloads/wallpapers/wallhaven-w5x65p_1920x1080.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/kirill/Downloads/wallpapers/wallhaven-2ypz9x_1920x1080.png"
+    path = "/home/kirill/Downloads/wallpapers/wallhaven-w5x65p_1920x1080.png"
 
     [[wallpaper.favorite]]
     builtin_palette = "Ayu"
@@ -352,8 +352,8 @@ transition_on_startup = true
     wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
-    community_palette = "ADW"
-    palette_source = "community"
+    custom_palette = "my_noctalia"
+    palette_source = "custom"
     path = "/home/kirill/Downloads/wallpapers/wallhaven-lyz3d2_1920x1080.png"
     theme_mode = "dark"
 

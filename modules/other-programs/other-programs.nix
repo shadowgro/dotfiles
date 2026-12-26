@@ -20,7 +20,7 @@
     file-roller
 
     #CLI
-    fresh-editor
+    # fresh-editor
     rar
     unrar
     yazi
