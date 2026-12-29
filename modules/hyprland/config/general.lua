@@ -63,6 +63,13 @@ hl.monitor({
     scale    = "1",
 })
 
+hl.monitor({
+    output   = "VGA-1",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "1",
+})
+
 hl.bind("switch:on:Lid Switch", function()
     -- аналог Docked = ignore: если подключён внешний монитор, ничего не делаем
     if #hl.get_monitors() > 1 then return end

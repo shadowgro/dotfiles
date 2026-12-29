@@ -1,10 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, lib, config, ... }:
 
 let
   username = "kirill";
 
   notifySuccess = "timeshift-notify-success.service";
   notifyFailure = "timeshift-notify-failure.service";
+  backupUuid = lib.removePrefix "/dev/disk/by-uuid/" config.fileSystems."/".device;
 
   startUserService = service:
     "${pkgs.systemd}/bin/systemctl --machine=${username}@.host --user start ${service}";
@@ -128,7 +129,7 @@ in
 
   environment.etc."timeshift/timeshift.json".text = ''
     {
-      "backup_device_uuid" : "e39c7ba7-29e2-41f9-855e-e9b00fee0f90",
+      "backup_device_uuid" : "${backupUuid}",
       "parent_device_uuid" : "",
       "do_first_run" : "false",
       "btrfs_mode" : "false",

@@ -10,7 +10,7 @@
     winetricks
 
     keepassxc
-    libreoffice-qt
+    # libreoffice-qt
     qbittorrent
     mpv
     inkscape

@@ -50,19 +50,22 @@
     # umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, ... }@inputs:
+  let
+    system = "x86_64-linux";
 
-    nixosConfigurations.nixos-btw = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {
-        inherit inputs;
-        stable = import nixpkgs-stable {
-          system = "x86_64-linux";
-          config.allowUnfree = true;
-        };
-      };
+    stable = import nixpkgs-stable {
+      inherit system;
+      config.allowUnfree = true;
+    };
+
+    mkHost = hostName: nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = { inherit inputs stable; };
       modules = [
-        ./configuration.nix
+        ./hosts/${hostName}/configuration.nix
+        { networking.hostName = hostName; }
+
         home-manager.nixosModules.home-manager {
           home-manager = {
             useGlobalPkgs = true;
@@ -78,6 +81,11 @@
           };
         }
       ];
+    };
+  in {
+    nixosConfigurations = {
+      nixos-btw = mkHost "nixos-btw";
+      nixos-btw-pc = mkHost "nixos-btw-pc";
     };
   };
 }
