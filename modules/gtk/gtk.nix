@@ -1,8 +1,11 @@
 {
+  programs.dconf.enable = true;
+
   home-manager.users.kirill = { pkgs, ... }: {
 
     gtk = {
       enable = true;
+      colorScheme = "dark";
       theme = {
         name = "Orchis-Grey-Dark-Compact";
         package = pkgs.orchis-theme;
@@ -33,8 +36,17 @@
         /* tooltip, */
         popover.background,
         dialog,
-        widget *,
+        widget * > *,
         .titlebar          { background-color: rgba(44, 44, 44, 0.3); }
+
+        selection,
+        label selection,
+        entry selection,
+        textview text selection,
+        *:selected {
+          background-color: #333333;
+          color: #ffffff;
+        }
 
         menubar,
         .sidebar,
@@ -72,6 +84,7 @@
         @import url("noctalia.css");
 
         window,
+        revealer *,
         dialog { background-color: rgba(44, 44, 44, 0.3); }
 
         .content-pane,
@@ -91,7 +104,6 @@
         frame,
         banner *,
         filechooser,
-        revealer *,
         stack { background-color: transparent; }
       '';
     };

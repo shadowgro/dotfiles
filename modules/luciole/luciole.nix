@@ -1,4 +1,5 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
+
 {
   services = {
     gvfs.enable = true; # Mount, trash, and other functionalities
@@ -7,9 +8,10 @@
 
   xdg.portal = {
     enable = true;
-    extraPortals = [
-      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-      pkgs.xdg-desktop-portal-gtk
+    extraPortals = with pkgs; [
+      luciole
+      # inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      xdg-desktop-portal-gtk
     ];
     config.common = {
       default = [ "gtk" ];

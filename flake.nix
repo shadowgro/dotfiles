@@ -43,10 +43,10 @@
     #   # url = "github:giang17/wine/d2d1-dcomp-11.0";
     #   flake = false;
     # };
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # luciole = {
+    #   url = "github:noctalia-dev/luciole";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     # umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
